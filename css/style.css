@@ -1,0 +1,767 @@
+/* Fonts */
+@font-face {
+    font-family: 'RobotoLight';
+    src: url('https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmSU5fBBc4.woff2') format('woff2');
+    font-weight: 300;
+}
+
+/* Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    overflow: hidden;
+}
+
+/* Main Container */
+.container {
+    background: #fffaec;
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+}
+
+/* Vignette Effect */
+.vignette {
+    background: radial-gradient(circle, transparent 0, rgba(255, 89, 0, .04) 60%, rgba(106, 37, 0, .07) 80%);
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* Stripes Overlay */
+.container-stripes {
+    background-image: repeating-linear-gradient(180deg, rgba(0,0,0,.03), rgba(0,0,0,.03) 1px, transparent 0, transparent 30px);
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    position: fixed;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Border Outline */
+.border-outline {
+    border: 2px solid #000;
+    height: calc(100% - 40px);
+    left: 20px;
+    top: 20px;
+    width: calc(100% - 40px);
+    position: absolute;
+    pointer-events: none;
+    transition: all .3s linear;
+    z-index: 3;
+}
+
+.is-title-card .border-outline {
+    height: calc(100% - 160px);
+    left: 80px;
+    top: 80px;
+    width: calc(100% - 160px);
+}
+
+/* ========== TITLE CARD ========== */
+.title-card {
+    font-family: 'RobotoLight', sans-serif;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s linear .3s;
+    z-index: 98;
+    background: #fffaec;
+}
+
+.title-card.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.title-card-stripes {
+    background-image: repeating-linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.02) 1px, transparent 0, transparent 30px);
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    position: absolute;
+    pointer-events: none;
+}
+
+.title-card-inner {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    margin-top: -10px;
+}
+
+.title-card-title {
+    font-family: 'Garamond', 'Times New Roman', serif;
+    font-size: 52px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    margin-top: -10px;
+    position: relative;
+    color: #2e2307;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.2;
+    padding: 0 20px;
+}
+
+.title-card-title::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #2e2307, transparent);
+}
+
+.title-card-credit {
+    font-size: 22px;
+    font-weight: 300;
+    margin-top: 15px;
+    color: #2e2307;
+}
+
+.title-card-sticker {
+    pointer-events: none;
+    position: absolute;
+    z-index: 99;
+}
+
+.title-card-cat {
+    bottom: 0;
+    right: 15%;
+    width: 280px;
+    transform: translateY(10px);
+    max-height: 40vh;
+    object-fit: contain;
+}
+
+.title-card-butterfly {
+    left: 10%;
+    top: 120px;
+    width: 180px;
+    max-height: 25vh;
+    object-fit: contain;
+}
+
+.show .title-card-butterfly {
+    animation: butterflyHover 1.5s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes butterflyHover {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(3px) rotate(-1deg); }
+}
+
+/* Enter Button */
+.enter {
+    appearance: none;
+    background: #fff6e6;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 2px 2px 4px 0 rgba(0,0,0,.1);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'RobotoLight', sans-serif;
+    font-size: 23px;
+    margin-top: 40px;
+    outline: 1px solid rgba(79, 34, 34, .6);
+    outline-offset: -3px;
+    padding: 15px 32px;
+    text-align: center;
+    transition: all .2s linear;
+    color: #2e2307;
+}
+
+.enter:hover {
+    background: #fffcf0;
+}
+
+.enter:hover .arrow {
+    transform: translateX(3px);
+}
+
+.show .enter {
+    opacity: 1;
+}
+
+/* ========== LIFE BUTTON (shared) ========== */
+.life-button {
+    appearance: none;
+    background: #fff6e6;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 2px 2px 5px 0 rgba(0,0,0,.1);
+    cursor: pointer;
+    font-family: 'RobotoLight', sans-serif;
+    outline: 1px solid rgba(79, 34, 34, .5);
+    outline-offset: -3px;
+    text-align: center;
+    transition: background .11s linear;
+    user-select: none;
+}
+
+.life-button:hover {
+    background: #fffcf0;
+}
+
+.life-button:disabled {
+    opacity: .3;
+    pointer-events: none;
+}
+
+/* ========== ANIMAL INFO ========== */
+.animal-info {
+    animation: fadeIn .4s linear 1s forwards;
+    contain: style layout paint;
+    left: 50%;
+    max-width: 590px;
+    opacity: 0;
+    position: absolute;
+    top: 9%;
+    transform: translate(-50%);
+    text-align: center;
+    width: 100%;
+    z-index: 3;
+}
+
+.animal-name {
+    color: #2e2307;
+    font-family: 'Garamond', 'Times New Roman', serif;
+    font-size: 38px;
+    line-height: 110%;
+    margin-bottom: 8px;
+    padding: 0 35px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.animal-desc {
+    color: #2e2307;
+    font-family: 'RobotoLight', sans-serif;
+    font-size: 18px;
+    line-height: 1.6em;
+    margin-top: 4px;
+    max-width: 600px;
+    padding: 0 20px;
+    word-wrap: break-word;
+    opacity: .87;
+    text-align: center;
+    width: 100%;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* ========== RULER ========== */
+.ruler-container {
+    /* Positioned to the right side of center, next to the animal */
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 40vh;
+    max-height: 400px;
+    min-height: 100px;
+    --ruler-tick-length: 12px;
+    --border-color: rgba(75, 54, 0, .7);
+    contain: style layout;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.ruler {
+    animation: fadeInRuler .18s ease-out forwards;
+    color: #442f00;
+    contain: style layout;
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    text-align: center;
+    text-transform: uppercase;
+    transform-origin: center center;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.ruler-right {
+    border-left: 2px solid var(--border-color);
+    padding-left: 10px;
+    height: 100%;
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Top and bottom tick marks */
+.ruler-right::before,
+.ruler-right::after {
+    background: var(--border-color);
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: var(--ruler-tick-length);
+    left: calc(var(--ruler-tick-length) / -2);
+}
+
+.ruler-right::before {
+    top: 0;
+}
+
+.ruler-right::after {
+    bottom: 0;
+}
+
+.ruler-size {
+    animation: fadeInRulerSize .3s ease-in .18s forwards;
+    opacity: 0;
+    white-space: nowrap;
+}
+
+.ruler-mobile {
+    display: none;
+}
+
+@keyframes fadeInRuler {
+    0% {
+        opacity: 0;
+        transform: scaleY(0);
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+}
+
+@keyframes fadeInRulerSize {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* ========== HUMAN REFERENCE ========== */
+.human {
+    bottom: 15.8%;
+    contain: style layout paint;
+    left: calc(50% + 27svh + var(--human-offset));
+    opacity: .07;
+    position: absolute;
+    transform: translate(-50%);
+    z-index: 2;
+    pointer-events: none;
+    transition: height 0.4s ease-out, opacity 0.3s linear;
+}
+
+.human.hidden {
+    opacity: 0;
+}
+
+/* ========== CONTROLS ========== */
+.controls {
+    bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    left: 50px;
+    position: fixed;
+    width: calc(100% - 100px);
+    z-index: 100;
+}
+
+.control-button {
+    align-items: center;
+    border-radius: 100%;
+    display: flex;
+    font-size: 24px;
+    height: 50px;
+    justify-content: center;
+    width: 50px;
+}
+
+.control-button:hover .arrow {
+    transform: translateX(1px);
+}
+
+.control-button:hover .arrow-left {
+    transform: rotate(180deg) translateX(1px);
+}
+
+.arrow {
+    transition: transform .2s ease-in-out;
+    width: 18px;
+}
+
+.arrow-left {
+    transform: rotate(180deg);
+}
+
+/* ========== SETTINGS ========== */
+.settings-container {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    position: fixed;
+    right: 32px;
+    top: 32px;
+    z-index: 200;
+}
+
+.settings-button {
+    box-shadow: 2px 2px 5px 0 rgba(0,0,0,.1);
+    color: #2a1e00;
+    cursor: pointer;
+    font-size: 13px;
+    height: 38px;
+    width: 38px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.settings-icon {
+    width: 20px;
+    height: 20px;
+    fill: #2e2307;
+}
+
+.settings-tooltip {
+    background: #fff8e7;
+    border: 1px solid rgba(79, 34, 34, .3);
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    left: 50%;
+    margin-top: 2px;
+    opacity: 0;
+    padding: 6px 10px;
+    position: absolute;
+    top: 100%;
+    transform: translateX(-50%);
+    transition: opacity .2s ease, visibility .2s ease;
+    visibility: hidden;
+    white-space: nowrap;
+    z-index: 1000;
+    font-family: 'RobotoLight', sans-serif;
+    font-size: 12px;
+    color: #2e2307;
+}
+
+.settings-button:hover .settings-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ========== INSTRUCTION ========== */
+.instruction {
+    animation: instructionFadeIn .6s linear 2.5s forwards;
+    bottom: 50px;
+    font-family: 'RobotoLight', sans-serif;
+    font-size: 17px;
+    left: 50%;
+    opacity: 0;
+    position: fixed;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: #2e2307;
+    pointer-events: none;
+}
+
+@keyframes instructionFadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* ========== RENDERER (Three.js) ========== */
+.renderer {
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    position: absolute;
+    touch-action: manipulation;
+    z-index: 2;
+}
+
+.renderer canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ========== INFO MODAL ========== */
+.info-modal {
+    position: fixed;
+    z-index: 9999;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+}
+
+.info-modal-bg {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0,0,0,.6);
+    backdrop-filter: blur(1px);
+    z-index: 9;
+}
+
+.info-modal-inner {
+    background: #fffaec;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px 0 rgba(0,0,0,.4);
+    color: #2e2307;
+    font-family: 'RobotoLight', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    left: 50%;
+    line-height: 1.43em;
+    max-width: 400px;
+    outline: 1px solid #000;
+    outline-offset: -7px;
+    padding: 35px 20px 45px;
+    position: absolute;
+    text-align: center;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    z-index: 10;
+}
+
+.info-modal-inner .support,
+.info-modal-inner .reach-out {
+    margin-top: 20px;
+}
+
+.info-close {
+    align-items: center;
+    background: #fffaec;
+    border-radius: 100%;
+    cursor: pointer;
+    display: flex;
+    height: 30px;
+    justify-content: center;
+    outline: 1px solid #2e2307;
+    outline-offset: -3px;
+    position: absolute;
+    right: -12px;
+    top: -12px;
+    width: 30px;
+}
+
+.info-close:hover {
+    background: #fffcf0;
+}
+
+.info-close-icon {
+    width: 13px;
+    height: 13px;
+}
+
+/* ========== MOBILE RESPONSIVE ========== */
+@media only screen and (max-width: 800px) {
+    .desktop-only {
+        display: none;
+    }
+
+    .border-outline,
+    .is-title-card .border-outline {
+        height: calc(100% - 24px);
+        left: 12px;
+        top: 12px;
+        width: calc(100% - 24px);
+        border-width: 1px;
+    }
+
+    .title-card-title {
+        font-size: 32px;
+        white-space: normal;
+        padding: 0 20px;
+    }
+
+    .title-card-credit {
+        font-size: 19px;
+    }
+
+    .title-card-butterfly {
+        top: 70px;
+        width: 120px;
+        z-index: -1;
+    }
+
+    .title-card-cat {
+        bottom: 0;
+        right: 0;
+        width: 155px;
+    }
+
+    .enter {
+        font-size: 22px;
+        padding: 12px 28px;
+    }
+
+    .animal-info {
+        margin-top: 30px;
+        top: 9%;
+    }
+
+    .animal-name {
+        font-size: max(20px, min(calc(115vw / var(--char-count)), 34px));
+        padding: 0 10px;
+        white-space: nowrap;
+        width: 100%;
+    }
+
+    .animal-desc {
+        font-size: 15px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0 36px;
+    }
+
+    .human {
+        bottom: 21%;
+        left: calc(50% + 22svh + var(--human-offset));
+    }
+
+    .ruler-container {
+        right: 5%;
+        height: 30vh;
+        max-height: 250px;
+        min-height: 80px;
+    }
+
+    .ruler {
+        font-size: 11px;
+    }
+
+    .ruler-right {
+        padding-left: 8px;
+    }
+
+    .ruler-mobile {
+        display: none;
+    }
+
+    .controls {
+        bottom: 35px;
+        left: 30px;
+        width: calc(100% - 60px);
+    }
+
+    .settings-container {
+        right: 23px;
+        top: 23px;
+    }
+
+    .settings-button {
+        height: 36px;
+        width: 36px;
+    }
+
+    .instruction {
+        display: none;
+    }
+
+    .info-modal-inner {
+        max-width: calc(100% - 40px);
+    }
+}
+
+/* ========== TRANSITIONS ========== */
+.fade-enter-active,
+.fade-leave-active {
+    transition: opacity .3s ease;
+}
+
+.fade-enter,
+.fade-leave-to {
+    opacity: 0;
+}
+
+/* Animal transition class */
+.animal-info.transitioning {
+    animation: none;
+    opacity: 0;
+}
+
+.animal-info.visible {
+    animation: fadeIn .4s linear forwards;
+}
+
+/* Ruler transition */
+.ruler-container.transitioning .ruler {
+    animation: none;
+    transform: translate(calc(var(--ruler-offset-x) * var(--mobile-scale)), calc(var(--ruler-offset-y) * var(--mobile-scale))) rotate(var(--ruler-rotate)) scaleY(0);
+}
+
+.ruler-container.transitioning .ruler-size {
+    opacity: 0;
+}
+
+.ruler-container.visible .ruler {
+    animation: fadeInRuler .18s ease-out forwards;
+}
+
+.ruler-container.visible .ruler-size {
+    animation: fadeInRulerSize .3s ease-in .18s forwards;
+}
+
+/* Hide ruler toggle */
+.ruler-container.ruler-hidden {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Generic hidden class */
+.hidden {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Show class for animations */
+.show-element {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transition: opacity 0.4s ease;
+}
